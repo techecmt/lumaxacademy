@@ -6,6 +6,10 @@ export type Course = {
   moduleCount: number;
   hours: string;
   featured: boolean;
+  /** Portal full-certification code. Opens the online registration form when set. */
+  registrationCode?: string;
+  /** Direct registration form URL. Used when the course is not on the student portal form. */
+  registrationUrl?: string;
 };
 
 export const courses: Course[] = [
@@ -22,6 +26,7 @@ export const courses: Course[] = [
     moduleCount: 3,
     hours: "36 Hours",
     featured: true,
+    registrationCode: "ACNA",
   },
   {
     id: "advanced-certificate-in-professional-caregiving",
@@ -36,6 +41,7 @@ export const courses: Course[] = [
     moduleCount: 3,
     hours: "36 Hours",
     featured: true,
+    registrationCode: "ACPC",
   },
   {
     id: "hospital-healthcare-administration",
@@ -51,6 +57,7 @@ export const courses: Course[] = [
     moduleCount: 3,
     hours: "36 Hours",
     featured: true,
+    registrationCode: "ACHHA",
   },
   {
     id: "barista-arts",
@@ -65,6 +72,7 @@ export const courses: Course[] = [
     moduleCount: 3,
     hours: "36 Hours",
     featured: true,
+    registrationCode: "CBA",
   },
   {
     id: "advanced-certificate-in-air-conditioning-installation-maintenance",
@@ -80,6 +88,8 @@ export const courses: Course[] = [
     moduleCount: 3,
     hours: "36 Hours",
     featured: true,
+    registrationUrl:
+      "https://form.jotform.com/Edusphere2025/lumax-academy-course-registration",
   },
 ];
 

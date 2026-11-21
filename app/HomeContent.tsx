@@ -12,6 +12,7 @@ import GraduationShowcase from "./_components/GraduationShowcase";
 import GraduationGallery from "./_components/GraduationGallery";
 import ContactForm from "./_components/contactform";
 import { featuredCourses } from "./data/coursedata";
+import { courseRegistrationUrl } from "./data/registration";
 import type { IconType } from "react-icons";
 import {
   FiArrowRight,
@@ -204,7 +205,9 @@ export default function HomeContent() {
             </div>
 
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredCourses.map((course) => (
+              {featuredCourses.map((course) => {
+                const registrationUrl = courseRegistrationUrl(course);
+                return (
                 <article
                   key={course.id}
                   className="group flex flex-col overflow-hidden rounded-3xl border border-(--border) bg-white shadow-[0_18px_70px_-65px_rgba(2,6,23,0.55)] transition hover:-translate-y-0.5 hover:shadow-[0_30px_90px_-70px_rgba(2,6,23,0.6)]"
@@ -251,7 +254,17 @@ export default function HomeContent() {
                       </ul>
                     </div>
 
-                    <div className="mt-auto pt-5">
+                    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
+                      {registrationUrl ? (
+                        <a
+                          href={registrationUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center text-xs font-extrabold text-[#193764] hover:underline"
+                        >
+                          Register <FiArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
+                        </a>
+                      ) : null}
                       <button
                         type="button"
                         onClick={() => setSelectedCourse(course)}
@@ -262,7 +275,8 @@ export default function HomeContent() {
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>     
@@ -387,13 +401,22 @@ export default function HomeContent() {
                   ))}
                 </div>
 
-                <Link
-                  href="/contact"
-                  className="mt-5 inline-flex items-center text-sm font-semibold text-[#193764] hover:text-(--brand)"
-                >
-                  View all department numbers
-                  <FiArrowRight className="ml-2 h-4 w-4" aria-hidden />
-                </Link>
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+                  <Link
+                    href="/register"
+                    className="inline-flex items-center text-sm font-semibold text-[#193764] hover:text-(--brand)"
+                  >
+                    Register for a course
+                    <FiArrowRight className="ml-2 h-4 w-4" aria-hidden />
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center text-sm font-semibold text-[#193764] hover:text-(--brand)"
+                  >
+                    View all department numbers
+                    <FiArrowRight className="ml-2 h-4 w-4" aria-hidden />
+                  </Link>
+                </div>
               </div>
 
               <ContactForm />

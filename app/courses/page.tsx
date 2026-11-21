@@ -6,6 +6,7 @@ import JsonLd from "../_components/JsonLd";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import { courses } from "../data/coursedata";
+import { courseRegistrationUrl } from "../data/registration";
 import { absoluteUrl, breadcrumbJsonLd, courseSeoBySlug } from "../data/seo";
 
 export const metadata: Metadata = {
@@ -107,6 +108,7 @@ export default function CoursesPage() {
             <div className="grid gap-6 md:grid-cols-2">
               {courses.map((course) => {
                 const seo = courseSeoBySlug[course.id];
+                const registrationUrl = courseRegistrationUrl(course);
                 return (
                   <article
                     key={course.id}
@@ -166,10 +168,25 @@ export default function CoursesPage() {
                         </ul>
                       </div>
 
-                      <div className="mt-auto pt-5">
+                      <div className="mt-auto flex flex-wrap gap-3 pt-5">
+                        {registrationUrl ? (
+                          <a
+                            href={registrationUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center rounded-xl bg-(--brand) px-5 py-2.5 text-sm font-semibold text-[#193764] shadow-sm shadow-[#faa426]/25 hover:brightness-110"
+                          >
+                            Register
+                            <FiArrowRight className="ml-2 h-4 w-4" aria-hidden />
+                          </a>
+                        ) : null}
                         <Link
                           href={`/courses/${course.id}`}
-                          className="inline-flex items-center justify-center rounded-xl bg-(--brand) px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#faa426]/25 hover:brightness-110"
+                          className={`inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold hover:brightness-110 ${
+                            registrationUrl
+                              ? "border border-(--border) bg-white text-[#193764] hover:bg-[#fff7e8]"
+                              : "bg-(--brand) text-[#193764] shadow-sm shadow-[#faa426]/25"
+                          }`}
                         >
                           View course details
                           <FiArrowRight className="ml-2 h-4 w-4" aria-hidden />
@@ -191,13 +208,21 @@ export default function CoursesPage() {
                 Singapore&rsquo;s F&amp;B scene, our team can recommend the right
                 programme and share upcoming intake dates.
               </p>
-              <Link
-                href="/contact"
-                className="mt-6 inline-flex items-center justify-center rounded-xl bg-[#193764] px-6 py-3 text-sm font-semibold text-white hover:brightness-110"
-              >
-                Talk to our team
-                <FiArrowRight className="ml-2 h-4 w-4" aria-hidden />
-              </Link>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href="/register"
+                  className="inline-flex items-center justify-center rounded-xl bg-[#193764] px-6 py-3 text-sm font-semibold text-white hover:brightness-110"
+                >
+                  Register for a course
+                  <FiArrowRight className="ml-2 h-4 w-4" aria-hidden />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center rounded-xl border border-(--border) bg-white px-6 py-3 text-sm font-semibold text-[#193764] hover:bg-[#fff7e8]"
+                >
+                  Talk to our team
+                </Link>
+              </div>
             </div>
           </div>
         </section>

@@ -31,6 +31,7 @@ export default function SiteFooter({ className, topTone = "white" }: FooterProps
     { label: "About Us", href: "/about" },
     { label: "Student Affairs", href: "/student-affairs" },
     { label: "All Courses", href: "/courses" },
+    { label: "Register", href: "/register" },
     { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ];

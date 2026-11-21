@@ -8,6 +8,7 @@ import BlurText from "../../_components/BlurText";
 import SiteFooter from "../../_components/SiteFooter";
 import SiteHeader from "../../_components/SiteHeader";
 import ContactForm from "../../_components/contactform";
+import { registrationFormUrlForCourse } from "../../data/registration";
 import type { IconType } from "react-icons";
 import {
   FiActivity,
@@ -34,6 +35,7 @@ import {
 } from "react-icons/fi";
 
 const COURSE_ID = "advanced-certificate-in-professional-caregiving";
+const REGISTRATION_URL = registrationFormUrlForCourse(COURSE_ID)!;
 
 const emphasisPoints: { title: string; icon: IconType }[] = [
   { title: "Elderly & healthy ageing care", icon: FiUsers },
@@ -351,10 +353,12 @@ export default function ProfessionalCaregivingContent() {
                 className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
               >
                 <a
-                  href="#enquire"
-                  className="inline-flex items-center justify-center rounded-xl bg-(--brand) px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-[#faa426]/25 hover:brightness-110"
+                  href={REGISTRATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-xl bg-(--brand) px-6 py-3 text-sm font-semibold text-[#193764] shadow-sm shadow-[#faa426]/25 hover:brightness-110"
                 >
-                  Enquire now
+                  Register now
                   <FiArrowRight className="ml-2 h-4 w-4" aria-hidden />
                 </a>
                 <a
@@ -782,10 +786,12 @@ export default function ProfessionalCaregivingContent() {
                   registration fee is non-refundable and non-transferable.
                 </p>
                 <a
-                  href="#enquire"
-                  className="mt-7 inline-flex items-center justify-center rounded-xl bg-(--brand) px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-[#faa426]/25 hover:brightness-110"
+                  href={REGISTRATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-7 inline-flex items-center justify-center rounded-xl bg-(--brand) px-6 py-3 text-sm font-semibold text-[#193764] shadow-sm shadow-[#faa426]/25 hover:brightness-110"
                 >
-                  Enquire about intakes
+                  Register for this course
                   <FiArrowRight className="ml-2 h-4 w-4" aria-hidden />
                 </a>
               </div>
@@ -994,6 +1000,15 @@ export default function ProfessionalCaregivingContent() {
                   intake dates, schedule, and enrolment details for the Advanced
                   Certificate in Professional Caregiving.
                 </p>
+                <a
+                  href={REGISTRATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex w-fit items-center justify-center rounded-xl bg-[#193764] px-6 py-3 text-sm font-semibold text-white hover:brightness-110"
+                >
+                  Register now
+                  <FiArrowRight className="ml-2 h-4 w-4" aria-hidden />
+                </a>
 
                 <div className="mt-7 grid gap-3">
                   {[
