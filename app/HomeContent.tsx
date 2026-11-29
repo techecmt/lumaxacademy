@@ -3,12 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
 import BlurText from "./_components/BlurText";
 import SiteFooter from "./_components/SiteFooter";
 import SiteHeader from "./_components/SiteHeader";
 import CampusHours from "./_components/CampusHours";
-import GraduationShowcase from "./_components/GraduationShowcase";
+import HeroSection from "./_components/Hero/HeroSection";
 import GraduationGallery from "./_components/GraduationGallery";
 import ContactForm from "./_components/contactform";
 import { featuredCourses } from "./data/coursedata";
@@ -60,79 +59,12 @@ export default function HomeContent() {
 
       <main id="main" className="flex-1">
         {/* Hero */}
-        <section className="relative overflow-hidden bg-linear-to-b from-[#fff7e8] via-white to-white">
-          <div className="absolute inset-0">
-            <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-(--brand)/15 blur-3xl" />
-            <div className="absolute -right-24 top-24 h-72 w-72 rounded-full bg-(--brand-2)/15 blur-3xl" />
-          </div>
+        <HeroSection />
 
-          <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pb-28">
-            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-(--border) bg-white/70 px-4 py-2 text-xs font-semibold text-slate-700">
-                  <span className="inline-block h-2 w-2 rounded-full bg-(--brand)" />
-                  Skills Training Academy · Beach Road, Singapore
-                </div>
-
-                <motion.h1
-                  initial={{ filter: "blur(12px)", opacity: 0, y: -24 }}
-                  animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-                  transition={{ duration: 0.75, ease: "easeOut", delay: 0.1 }}
-                  className="mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-[56px] lg:leading-[1.05]"
-                >
-                  Build Career-Ready Skills{" "}
-                  <span className="text-(--brand)">in Singapore</span> — with
-                  hands-on, instructor-led courses.
-                </motion.h1>
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                Practical, job-focused certificate courses in nursing aide, caregiving, healthcare administration, barista arts, and air-conditioning &amp; HVAC maintenance — taught at our Beach Road campus at The Plaza, minutes from Nicoll Highway and Bugis MRT, with flexible e-learning options.
-                </p>
-
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <a
-                    href="#courses"
-                    className="inline-flex items-center justify-center rounded-xl bg-(--brand) px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-[#faa426]/25 hover:brightness-110"
-                  >
-                    Explore Courses
-                  </a>
-                  <a
-                    href="#visit"
-                    className="inline-flex items-center justify-center gap-3 rounded-xl border border-(--border) bg-white px-6 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
-                  >
-                    <span className="grid h-8 w-8 place-items-center rounded-full bg-(--surface-2) text-(--brand)">
-                      <FiMapPin className="h-4 w-4" aria-hidden />
-                    </span>
-                    Visit our campus
-                  </a>
-                </div>
-
-                <div className="mt-8 grid grid-cols-2 gap-4 sm:flex sm:flex-wrap sm:items-center sm:gap-6">
-                  {[
-                    { k: "4", v: "Certificate Courses" },
-                    { k: "36h", v: "Hands-On Training" },
-                    { k: "1:20", v: "Class Ratio" },
-                    { k: "6 Days", v: "Closed Thursday" },
-                  ].map((s) => (
-                    <div
-                      key={s.v}
-                      className="rounded-2xl border border-(--border) bg-white/70 px-4 py-3"
-                    >
-                      <div className="text-lg font-extrabold text-slate-900">
-                        {s.k}
-                      </div>
-                      <div className="text-xs font-semibold text-slate-600">
-                        {s.v}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <GraduationShowcase />
-            </div>
-
-            {/* Feature bar */}
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        {/* Feature bar */}
+        <section className="bg-linear-to-b from-[#fff7e8] to-white">
+          <div className="mx-auto max-w-7xl px-4 pt-10 sm:pt-14">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 {
                   title: "Healthcare-Focused Programmes",

@@ -1,0 +1,165 @@
+/* Slideshow: crossfade with a slow push-in on the visible photo. */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.slideActive {
+  opacity: 1;
+}
+
+.photo {
+  transform: scale(1);
+  /* Hold the zoom until the outgoing photo has faded, then reset. */
+  transition: transform 0s 1.2s;
+}
+
+.slideActive .photo {
+  transform: scale(1.07);
+  transition: transform 7s linear;
+}
+
+/* Overlays: blend the photo into the navy page and keep the controls legible. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, #0f1b2d 0%, rgba(15, 27, 45, 0.7) 14%, transparent 34%),
+    linear-gradient(160deg, rgba(27, 155, 224, 0.18), transparent 45%);
+}
+
+@media (min-width: 1024px) {
+  .overlay {
+    background:
+      linear-gradient(
+        to right,
+        #0f1b2d 0%,
+        rgba(15, 27, 45, 0.72) 10%,
+        rgba(15, 27, 45, 0.15) 26%,
+        transparent 40%
+      ),
+      linear-gradient(to top, rgba(15, 27, 45, 0.9) 0%, transparent 26%),
+      linear-gradient(200deg, rgba(27, 155, 224, 0.18), transparent 45%);
+  }
+}
+
+/* Slideshow timer bar. */
+.progress {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  transform-origin: left;
+  animation: fill 6s linear forwards;
+}
+
+.paused .progress {
+  animation-play-state: paused;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Mortarboard toss, played once. Horizontal drift, vertical arc and spin are
+   separate elements so each can have its own easing. */
+.caps {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+.capX {
+  position: absolute;
+  top: 100%;
+  animation: drift 2.8s linear var(--delay) both;
+}
+
+.capY {
+  display: block;
+  animation: arc 2.8s var(--delay) both;
+}
+
+.capSpin {
+  display: block;
+  filter: drop-shadow(0 6px 8px rgba(2, 6, 23, 0.35));
+  animation: spin 2.8s ease-out var(--delay) both;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(var(--x));
+  }
+}
+
+@keyframes arc {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.15, 0.65, 0.4, 1);
+  }
+  55% {
+    transform: translateY(var(--y));
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.45);
+  }
+  100% {
+    transform: translateY(calc(var(--y) * 0.45));
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(var(--spin));
+  }
+}
+
+/* Copy entrance. Transform and clip only, so the heading is painted at once. */
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .photo,
+  .slideActive .photo {
+    transition: none;
+  }
+
+  .slideActive .photo {
+    transform: none;
+  }
+
+  .rise {
+    animation: none;
+  }
+
+  .caps,
+  .pauseButton {
+    display: none;
+  }
+
+  /* No auto-advance: the active bar is simply filled. */
+  .progress {
+    animation: none;
+  }
+}
