@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { allCourses } from "../data/coursedata";
+import IntakeCards from "./IntakeCards";
 import {
   FiCalendar,
   FiCheck,
@@ -104,9 +105,16 @@ const iconBox =
 export default function ContactForm({
   initialCourseId = "",
   compact = false,
+  heading = "Enquire now",
+  subheading = "Fill the form and our team will get back to you within 24 hours.",
+  intakeCards = false,
 }: {
   initialCourseId?: string;
   compact?: boolean;
+  heading?: string;
+  subheading?: string;
+  /** Show the intake months as large cards with a labelled selected state. */
+  intakeCards?: boolean;
 }) {
   const [state, setState] = useState<FormState>(() =>
     createInitialState(initialCourseId)
@@ -225,9 +233,9 @@ export default function ContactForm({
       {/* Header strip — hidden in compact mode */}
       {!compact && (
         <div className="bg-linear-to-r from-[#193764] to-[#244b82] px-4 py-2.5 sm:px-5 sm:py-3">
-          <h3 className="text-sm font-extrabold text-white sm:text-base">Enquire now</h3>
+          <h3 className="text-sm font-extrabold text-white sm:text-base">{heading}</h3>
           <p className="mt-0.5 text-[11px] font-semibold text-white/60 sm:mt-1 sm:text-xs">
-            Fill the form and our team will get back to you within 24 hours.
+            {subheading}
           </p>
         </div>
       )}
@@ -287,7 +295,7 @@ export default function ContactForm({
                 value={state.phoneCode}
                 onChange={(e) => onChange("phoneCode", e.target.value)}
                 aria-label="Country code"
-                className="absolute inset-0 w-full cursor-pointer bg-transparent text-[13px] font-extrabold text-[#193764] opacity-0 outline-none sm:static sm:inset-auto sm:max-w-[145px] sm:opacity-100 sm:text-sm"
+                className="absolute inset-0 w-full cursor-pointer appearance-none bg-transparent text-[13px] font-extrabold text-[#193764] opacity-0 outline-none sm:static sm:inset-auto sm:max-w-[145px] sm:opacity-100 sm:text-sm"
               >
                 {phoneCodeOptions.map((o) => (
                   <option key={o.value} value={o.value}>
@@ -418,6 +426,13 @@ export default function ContactForm({
         </div>
 
         {/* Row 4: Preferred month — interactive pill selector */}
+        {intakeCards ? (
+          <IntakeCards
+            months={months}
+            value={state.startMonth}
+            onChange={(value) => onChange("startMonth", value)}
+          />
+        ) : (
         <div>
           <Label required>
             <span className="sm:hidden">Preferred start</span>
@@ -483,6 +498,7 @@ export default function ContactForm({
             />
           )}
         </div>
+        )}
 
         {/* Row 5: Message */}
         <div>
@@ -517,7 +533,7 @@ export default function ContactForm({
           <button
             type="submit"
             disabled={status === "sending" || status === "sent"}
-            className={`group inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-[#faa426] px-4 text-[13px] font-extrabold text-[#193764] shadow-lg shadow-[#faa426]/25 transition-all duration-200 hover:shadow-xl hover:shadow-[#faa426]/30 hover:brightness-105 disabled:opacity-70 disabled:shadow-none sm:h-11 sm:rounded-xl sm:px-6 sm:text-sm ${
+            className={`group inline-flex h-9 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#faa426] px-4 text-[13px] font-extrabold text-[#193764] shadow-lg shadow-[#faa426]/25 transition-all duration-200 hover:shadow-xl hover:shadow-[#faa426]/30 hover:brightness-105 disabled:opacity-70 disabled:shadow-none sm:h-11 sm:rounded-xl sm:px-7 sm:text-sm ${
               compact ? "" : "sm:w-auto"
             }`}
           >
