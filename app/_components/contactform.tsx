@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { allCourses } from "../data/coursedata";
 import IntakeCards from "./IntakeCards";
+import { trackLead } from "./metaEvents";
 import {
   FiCalendar,
   FiCheck,
@@ -203,6 +204,7 @@ export default function ContactForm({
         throw new Error(result?.error || "Unable to submit your enquiry.");
       }
 
+      trackLead(selectedCourse?.title);
       setStatus("sent");
       setState(createInitialState(initialCourseId));
       window.setTimeout(() => setStatus("idle"), 5000);

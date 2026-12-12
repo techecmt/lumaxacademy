@@ -3,6 +3,7 @@ import { Geist_Mono, Poppins } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import JsonLd from "./_components/JsonLd";
+import MetaPixel from "./_components/MetaPixel";
 import { organizationJsonLd, SITE } from "./data/seo";
 
 const poppins = Poppins({
@@ -84,6 +85,7 @@ export default function RootLayout({
           />
         </noscript>
         {/* End Google Tag Manager (noscript) */}
+        <MetaPixel />
         <JsonLd data={organizationJsonLd()} />
         {children}
       </body>
