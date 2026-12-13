@@ -3,11 +3,12 @@ import { Montserrat, Sacramento } from "next/font/google";
 import type { IconType } from "react-icons";
 import {
   FaHandHoldingUsd,
+  FaMugHot,
   FaRegCalendarAlt,
   FaStopwatch,
   FaWhatsapp,
 } from "react-icons/fa";
-import { FiArrowRight, FiCoffee, FiSlash } from "react-icons/fi";
+import { FiArrowRight, FiCoffee } from "react-icons/fi";
 
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["700", "900"] });
 const sacramento = Sacramento({ subsets: ["latin"], weight: "400" });
@@ -15,10 +16,20 @@ const sacramento = Sacramento({ subsets: ["latin"], weight: "400" });
 /** The box beside the buttons. Put the exact start date here once confirmed. */
 const BATCH = { label: "Now enrolling", value: "2027 intakes" };
 
+/** Barista apron (react-icons has no apron glyph). */
+const ApronIcon: IconType = ({ className }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+    <path d="M8 2a1 1 0 0 1 1 1v2h6V3a1 1 0 1 1 2 0v3.2l2.6 1.6a1 1 0 1 1-1 1.7L17 8.6V20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8.6L5.4 9.5a1 1 0 1 1-1-1.7L7 6.2V3a1 1 0 0 1 1-1Zm1.5 11a.5.5 0 0 0-.5.5V16a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-2.5a.5.5 0 0 0-.5-.5h-5Z" />
+  </svg>
+);
+
+/** Values break onto two lines on desktop where a "\n" appears. */
 const facts: { label: string; value: string; icon: IconType }[] = [
   { label: "Duration", value: "3 months", icon: FaStopwatch },
   { label: "Classes", value: "Sat / Sun", icon: FaRegCalendarAlt },
-  { label: "Payment", value: "Pay monthly", icon: FaHandHoldingUsd },
+  { label: "Payment", value: "Monthly\ninstalments", icon: FaHandHoldingUsd },
+  { label: "Included", value: "Free apron", icon: ApronIcon },
+  { label: "Training", value: "Hands-on", icon: FaMugHot },
 ];
 
 const brown = "bg-linear-to-b from-[#5a2a13] to-[#2b1207]";
@@ -129,10 +140,6 @@ export default function PosterHero({
             >
               Theory &amp; Practical
             </p>
-            <p className="inline-flex items-center gap-2 rounded-full border-2 border-red-700 bg-white px-4 py-1.5 text-base font-extrabold text-red-700 sm:text-lg">
-              <FiSlash className="h-5 w-5 shrink-0" strokeWidth={3} aria-hidden />
-              No SkillsFuture Credit
-            </p>
           </div>
         </div>
 
@@ -205,17 +212,17 @@ export default function PosterHero({
           </a>
         </div>
 
-        <dl className="mt-6 grid lg:mt-auto gap-4 rounded-3xl bg-white px-5 py-4 shadow-xl shadow-[#3a180a]/15 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#3a180a]/20 lg:w-[66%] xl:w-[60%]">
+        <dl className="mt-6 grid grid-cols-2 gap-x-3 gap-y-4 rounded-3xl bg-white px-5 py-4 shadow-xl shadow-[#3a180a]/15 sm:grid-cols-3 lg:mt-auto lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-[#3a180a]/20 lg:px-3">
           {facts.map((f) => (
-            <div key={f.label} className="flex items-center gap-3.5 sm:px-5 sm:first:pl-1 lg:gap-3 lg:px-4">
+            <div key={f.label} className="flex min-w-0 items-center gap-3 lg:px-3 xl:gap-3.5 xl:px-4">
               <span
-                className={`grid h-13 w-13 shrink-0 place-items-center rounded-full ${brown} text-white`}
+                className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${brown} text-white sm:h-13 sm:w-13 lg:h-11 lg:w-11 xl:h-13 xl:w-13`}
               >
-                <f.icon className="h-6 w-6" aria-hidden />
+                <f.icon className="h-5 w-5 sm:h-6 sm:w-6 lg:h-5 lg:w-5 xl:h-6 xl:w-6" aria-hidden />
               </span>
-              <div className="leading-tight">
+              <div className="min-w-0 leading-tight">
                 <dt className="text-sm text-[#6b4a39]">{f.label}</dt>
-                <dd className="mt-0.5 whitespace-nowrap text-lg font-bold lg:text-base xl:text-lg">{f.value}</dd>
+                <dd className="mt-0.5 text-base font-bold sm:text-lg lg:whitespace-pre-line lg:text-base xl:text-lg">{f.value}</dd>
               </div>
             </div>
           ))}

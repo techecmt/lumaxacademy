@@ -17,7 +17,6 @@ import {
   FiLayers,
   FiMapPin,
   FiShield,
-  FiSlash,
   FiUsers,
   FiZap,
 } from "react-icons/fi";
@@ -26,6 +25,8 @@ import SiteHeader from "../../_components/SiteHeader";
 import SiteFooter from "../../_components/SiteFooter";
 import { registrationFormUrlForCourse } from "../../data/registration";
 import PosterHero from "./PosterHero";
+import MachineShowcase from "./MachineShowcase";
+import BaristaStudentsBento from "../../courses/barista-arts/BaristaStudentsBento";
 
 const COURSE_ID = "barista-arts";
 const REGISTRATION_URL = registrationFormUrlForCourse(COURSE_ID)!;
@@ -214,15 +215,6 @@ export default function LandingContent() {
                 </div>
               </div>
 
-              {/* Funding notice: kept next to the price so nobody enquires
-                  expecting to pay with SkillsFuture Credit. */}
-              <p
-                className="mt-3 flex w-fit items-center gap-2.5 rounded-xl bg-white px-4 py-2.5 text-base font-extrabold text-red-700 shadow-lg shadow-black/25"
-              >
-                <FiSlash className="h-5 w-5 shrink-0" strokeWidth={3} aria-hidden />
-                No SkillsFuture Credit
-              </p>
-
               <div
                 className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
               >
@@ -341,6 +333,12 @@ export default function LandingContent() {
             </div>
           </div>
         </section>
+
+        {/* ─────────────── Commercial espresso machine ─────────────── */}
+        <MachineShowcase />
+
+        {/* ─────────────── Students in action ─────────────── */}
+        <BaristaStudentsBento />
 
         {/* ─────────────── Proof / why Lumax ─────────────── */}
         <section className="bg-(--surface-2) py-14 sm:py-20">
@@ -461,19 +459,27 @@ export default function LandingContent() {
                 className="flex flex-col overflow-hidden rounded-[2rem] border border-(--border) bg-white shadow-[0_24px_90px_-60px_rgba(2,6,23,0.6)]"
               >
                 <div className="relative overflow-hidden bg-linear-to-r from-[#193764] to-[#244b82] px-6 py-6 text-white">
-                  <span className="absolute right-5 top-5 max-[359px]:static max-[359px]:mb-3 inline-flex items-center gap-1.5 rounded-full bg-(--brand) px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#193764]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#193764]" aria-hidden />
-                    Limited seats
+                  <span className="absolute right-5 top-5 max-[359px]:static max-[359px]:mb-3 inline-flex items-center rounded-full bg-[#e0362c] px-3 py-1 text-xs font-bold text-white shadow-md shadow-black/20">
+                    Save 50%
                   </span>
-                  <div className="text-xs font-semibold uppercase tracking-widest text-white/60">
+                  <div className="text-sm font-semibold text-white/65">
                     Total course fee
                   </div>
-                  <div className="mt-1 flex items-baseline gap-2">
-                    <span className="text-5xl font-extrabold leading-none">
-                      S$600
+                  <div className="mt-2 flex flex-wrap items-end gap-x-4 gap-y-1">
+                    <span className="relative inline-block text-2xl font-bold leading-none text-white/50">
+                      <span className="sr-only">Was </span>S$1200
+                      <span
+                        aria-hidden
+                        className="absolute left-[-6%] top-1/2 h-[3px] w-[112%] -rotate-[14deg] rounded-full bg-[#e0362c]"
+                      />
                     </span>
-                    <span className="text-base font-semibold text-white/70">
-                      all-in
+                    <span className="flex items-baseline gap-2">
+                      <span className="text-6xl font-extrabold leading-none tracking-tight text-(--brand)">
+                        <span className="sr-only">Now </span>S$600
+                      </span>
+                      <span className="text-base font-semibold text-white/70">
+                        all-in
+                      </span>
                     </span>
                   </div>
                   <p className="mt-2.5 text-sm leading-relaxed text-white/70">
@@ -483,14 +489,19 @@ export default function LandingContent() {
                 </div>
 
                 <div className="flex flex-1 flex-col gap-4 p-6">
-                  <div className="flex items-center gap-3 rounded-2xl border-2 border-red-700 bg-white p-4 text-red-700">
-                    <FiSlash className="h-5 w-5 shrink-0" strokeWidth={3} aria-hidden />
-                    <p className="text-sm font-semibold">
-                      <strong className="block text-base font-extrabold">
-                        No SkillsFuture Credit
-                      </strong>
-                      It can&apos;t be used to pay for this course.
-                    </p>
+                  <div className="flex items-center gap-3.5 rounded-2xl border-2 border-[#e0362c] bg-[#fff1f0] p-4">
+                    <span className="relative flex h-3 w-3 shrink-0" aria-hidden>
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e0362c] opacity-60 motion-reduce:hidden" />
+                      <span className="relative inline-flex h-3 w-3 rounded-full bg-[#e0362c]" />
+                    </span>
+                    <span className="leading-snug">
+                      <span className="block text-base font-extrabold text-[#b3241b]">
+                        Limited seats only
+                      </span>
+                      <span className="block text-sm font-semibold text-slate-700">
+                        Seats are filling fast for this intake.
+                      </span>
+                    </span>
                   </div>
                   <div className="flex items-center gap-3 rounded-2xl bg-(--surface-2) p-4">
                     <FiUsers className="h-5 w-5 shrink-0 text-(--brand)" aria-hidden />
