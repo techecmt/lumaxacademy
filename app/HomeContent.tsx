@@ -17,6 +17,7 @@ import {
   FiArrowRight,
   FiCheck,
   FiClock,
+  FiDownload,
   FiHeart,
   FiLayers,
   FiMapPin,
@@ -186,24 +187,39 @@ export default function HomeContent() {
                       </ul>
                     </div>
 
-                    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
+                    <div className="mt-auto pt-5">
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCourse(course)}
+                          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#faa426] px-3 text-xs font-bold text-[#193764] transition hover:bg-[#ffb340] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#193764]"
+                        >
+                          <FiDownload className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                          Download Brochure
+                        </button>
+                        <Link
+                          href={`/courses/${course.id}`}
+                          aria-label={`View more details about ${course.title}`}
+                          className="group/details inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border border-[#193764]/15 px-3 text-xs font-bold text-[#193764] transition hover:border-[#193764] hover:bg-[#193764] hover:text-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#faa426]"
+                        >
+                          View more details
+                          <FiArrowRight
+                            className="h-3.5 w-3.5 shrink-0 transition-transform group-hover/details:translate-x-0.5"
+                            aria-hidden
+                          />
+                        </Link>
+                      </div>
                       {registrationUrl ? (
                         <a
                           href={registrationUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center text-xs font-extrabold text-[#193764] hover:underline"
+                          className="mt-3 inline-flex min-h-8 items-center text-xs font-semibold text-slate-500 underline-offset-4 transition hover:text-[#193764] hover:underline"
                         >
-                          Register <FiArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
+                          Ready to enrol? Register now
+                          <FiArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
                         </a>
                       ) : null}
-                      <button
-                        type="button"
-                        onClick={() => setSelectedCourse(course)}
-                        className="inline-flex items-center text-xs font-semibold text-(--brand) hover:underline"
-                      >
-                        Get course details <FiArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
-                      </button>
                     </div>
                   </div>
                 </article>
@@ -365,6 +381,7 @@ export default function HomeContent() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="course-enquiry-title"
+          aria-describedby="course-enquiry-note"
         >
           {/* Backdrop */}
           <button
@@ -383,7 +400,7 @@ export default function HomeContent() {
             <div className="flex items-start justify-between gap-2 px-4 pb-2 pt-3 sm:gap-3 sm:px-5 sm:pb-3 sm:pt-4">
               <div className="min-w-0">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-(--brand) sm:text-[11px]">
-                  Course Enquiry
+                  Download brochure
                 </p>
                 <h2
                   id="course-enquiry-title"
@@ -401,6 +418,10 @@ export default function HomeContent() {
                 <FiX className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden />
               </button>
             </div>
+
+            <p id="course-enquiry-note" className="px-4 pb-2 text-xs leading-relaxed text-slate-500 sm:px-5">
+              Leave your details and our team will send you the course brochure.
+            </p>
 
             {/* Form — scrollable */}
             <div className="max-h-[70vh] overflow-y-auto px-4 pb-5 pt-0.5 sm:max-h-[80vh] sm:px-5 sm:pb-6 sm:pt-1">
