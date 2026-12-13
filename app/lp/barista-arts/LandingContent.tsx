@@ -222,9 +222,9 @@ export default function LandingContent() {
                   href={WHATSAPP_HREF}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition active:translate-y-px hover:bg-white/15"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold bg-[#25D366] text-white shadow-lg shadow-[#25D366]/30 transition hover:bg-[#1ebe5d] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
                 >
-                  <FaWhatsapp className="h-4 w-4 text-(--brand)" aria-hidden />
+                  <FaWhatsapp className="h-4 w-4" aria-hidden />
                   Chat on WhatsApp
                 </a>
               </div>
@@ -260,7 +260,7 @@ export default function LandingContent() {
                 WHAT YOU&apos;LL POUR
               </div>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Latte art you&apos;ll make by hand
+                Original pictures from our beloved students
               </h2>
               <p className="mt-4 text-base leading-relaxed text-white/70">
                 Every design below was poured by a Lumax Academy student. You&apos;ll
@@ -557,9 +557,9 @@ export default function LandingContent() {
                 href={WHATSAPP_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-(--border) bg-white px-7 py-3.5 text-sm font-semibold text-[#193764] transition active:translate-y-px hover:bg-slate-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold bg-[#25D366] text-white shadow-lg shadow-[#25D366]/30 transition hover:bg-[#1ebe5d] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
               >
-                <FaWhatsapp className="h-4 w-4 text-(--brand)" aria-hidden />
+                <FaWhatsapp className="h-4 w-4" aria-hidden />
                 WhatsApp {WHATSAPP_DISPLAY}
               </a>
             </div>
@@ -575,7 +575,7 @@ export default function LandingContent() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
-        className={`${pastHero ? "inline-flex" : "hidden"} fixed bottom-20 right-5 z-50 h-14 w-14 items-center justify-center rounded-full bg-(--brand) text-[#193764] shadow-xl shadow-black/25 ring-4 ring-white/70 transition active:translate-y-px hover:brightness-110 lg:hidden`}
+        className={`${pastHero ? "inline-flex" : "hidden"} fixed bottom-20 right-5 z-50 h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/25 ring-4 ring-white/70 transition active:translate-y-px hover:bg-[#1ebe5d] lg:hidden`}
       >
         <FaWhatsapp className="h-7 w-7" aria-hidden />
       </a>

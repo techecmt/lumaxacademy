@@ -205,9 +205,9 @@ export default function PosterHero({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-14 items-center justify-center gap-2 rounded-xl border-2 border-[#3a180a]/25 bg-white px-5 text-base font-bold text-[#3a180a] transition hover:border-[#3a180a]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3a180a] active:translate-y-px"
+            className="inline-flex min-h-14 items-center justify-center gap-2 rounded-xl px-5 text-base font-bold bg-[#25D366] text-white shadow-lg shadow-[#25D366]/30 transition hover:bg-[#1ebe5d] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
           >
-            <FaWhatsapp className="h-5 w-5 text-[#1f9d55]" aria-hidden />
+            <FaWhatsapp className="h-5 w-5" aria-hidden />
             WhatsApp
           </a>
         </div>
