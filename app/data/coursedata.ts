@@ -91,6 +91,21 @@ export const courses: Course[] = [
     registrationUrl:
       "https://form.jotform.com/Edusphere2025/lumax-academy-course-registration",
   },
+  {
+    id: "certificate-in-beauty-hair-cosmetics",
+    title: "Certificate in Beauty, Hair & Cosmetics",
+    image: "/heroimages/salon_beauty_hero.png",
+    targetAudience: [
+      "Aspiring beauty therapists and makeup artists",
+      "Aspiring hairstylists and salon assistants",
+      "Beginners entering the beauty industry",
+    ],
+    moduleCount: 3,
+    hours: "36 Hours",
+    featured: true,
+    registrationUrl:
+      "https://form.jotform.com/Edusphere2025/lumax-academy-course-registration",
+  },
 ];
 
 export const featuredCourses = courses.filter((course) => course.featured);

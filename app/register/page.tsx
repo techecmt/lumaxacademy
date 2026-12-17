@@ -11,7 +11,7 @@ import { breadcrumbJsonLd } from "../data/seo";
 export const metadata: Metadata = {
   title: "Course Registration",
   description:
-    "Register for Lumax Academy certificate courses in Singapore — nursing aide, professional caregiving, barista arts, hospital and healthcare administration, and air-conditioning installation.",
+    "Register for Lumax Academy certificate courses in Singapore — nursing aide, professional caregiving, barista arts, hospital and healthcare administration, air-conditioning installation, and beauty, hair and cosmetics.",
   alternates: { canonical: "/register" },
   openGraph: {
     url: "/register",

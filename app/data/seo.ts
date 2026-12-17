@@ -223,6 +223,39 @@ export const courseSeoBySlug: Record<string, CourseSeo> = {
       "M&E Maintenance Technician",
     ],
   },
+  "certificate-in-beauty-hair-cosmetics": {
+    slug: "certificate-in-beauty-hair-cosmetics",
+    metaTitle: "Beauty Course in Singapore — Makeup, Hair & Skincare",
+    metaDescription:
+      "36-hour Certificate in Beauty, Hair & Cosmetics at Lumax Academy, Beach Road Singapore — near Nicoll Highway & Bugis MRT. Hands-on skincare, facials, makeup and hairstyling. Sunday classes. Enquire now.",
+    keywords: [
+      "beauty course Singapore",
+      "makeup course Singapore",
+      "hairstyling course Singapore",
+      "hairdressing course Singapore",
+      "beauty therapy course Singapore",
+      "skincare and facial course Singapore",
+    ],
+    courseName: "Certificate in Beauty, Hair & Cosmetics",
+    courseDescription:
+      "A 36-hour part-time beauty programme in Singapore covering beauty therapy and skincare, professional makeup, and hair care and hairstyling — combining theory, trainer demonstrations, and supervised practice to prepare learners to perform basic beauty and salon services.",
+    credentialAwarded: "Certificate in Beauty, Hair & Cosmetics",
+    priceSGD: 900,
+    teaches: [
+      "Beauty therapy and skincare",
+      "Basic facial techniques",
+      "Manicure and pedicure basics",
+      "Professional makeup application",
+      "Hair care and hairstyling",
+      "Salon hygiene and safety",
+    ],
+    occupations: [
+      "Salon Assistant",
+      "Beauty Therapy Assistant",
+      "Junior Makeup Artist",
+      "Hairstyling Assistant",
+    ],
+  },
 };
 
 export function absoluteUrl(path: string) {

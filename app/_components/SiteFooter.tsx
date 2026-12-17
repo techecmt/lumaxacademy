@@ -50,6 +50,10 @@ const courseLinks = [
     label: "Aircon & HVAC Course",
     href: "/courses/advanced-certificate-in-air-conditioning-installation-maintenance",
   },
+  {
+    label: "Beauty, Hair & Makeup Course",
+    href: "/courses/certificate-in-beauty-hair-cosmetics",
+  },
   { label: "All Courses in Singapore", href: "/courses" },
 ];
 
