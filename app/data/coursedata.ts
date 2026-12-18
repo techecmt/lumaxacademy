@@ -106,6 +106,21 @@ export const courses: Course[] = [
     registrationUrl:
       "https://form.jotform.com/Edusphere2025/lumax-academy-course-registration",
   },
+  {
+    id: "certificate-in-building-electrical-installation-wiring",
+    title: "Certificate in Building Electrical Installation & Wiring",
+    image: "/heroimages/electrical_hero.png",
+    targetAudience: [
+      "Building and facilities maintenance staff",
+      "Workers with some electrical experience",
+      "Career switchers into M&E and building services",
+    ],
+    moduleCount: 1,
+    hours: "15 Hours",
+    featured: true,
+    registrationUrl:
+      "https://form.jotform.com/Edusphere2025/lumax-academy-course-registration",
+  },
 ];
 
 export const featuredCourses = courses.filter((course) => course.featured);

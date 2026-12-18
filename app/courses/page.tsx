@@ -12,7 +12,7 @@ import { absoluteUrl, breadcrumbJsonLd, courseSeoBySlug } from "../data/seo";
 export const metadata: Metadata = {
   title: "Certificate Courses in Singapore",
   description:
-    "Browse all Lumax Academy certificate courses in Singapore — nursing aide, professional caregiving (elderly, autism & child care), hospital & healthcare administration, barista arts, air-conditioning installation & maintenance, and beauty, hair & cosmetics. Weekend classes at Beach Road, near Nicoll Highway & Bugis MRT.",
+    "Browse all Lumax Academy certificate courses in Singapore — nursing aide, professional caregiving (elderly, autism & child care), hospital & healthcare administration, barista arts, air-conditioning installation & maintenance, building electrical installation & wiring, and beauty, hair & cosmetics. Weekend classes at Beach Road, near Nicoll Highway & Bugis MRT.",
   keywords: [
     "certificate courses Singapore",
     "skills training courses Singapore",
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "aircon servicing course Singapore",
     "HVAC course Singapore",
     "beauty course Singapore",
+    "electrical wiring course Singapore",
     "part-time courses Beach Road Singapore",
   ],
   alternates: { canonical: "/courses" },
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     url: "/courses",
     title: "Certificate Courses in Singapore | Lumax Academy",
     description:
-      "Nursing aide, caregiving, healthcare administration, barista arts, aircon & HVAC, and beauty courses — weekend classes at Beach Road, Singapore.",
+      "Nursing aide, caregiving, healthcare administration, barista arts, aircon & HVAC, electrical wiring, and beauty courses — weekend classes at Beach Road, Singapore.",
   },
 };
 
@@ -89,7 +90,7 @@ export default function CoursesPage() {
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
               Practical, part-time certificate courses in healthcare, caregiving,
-              barista arts, air-conditioning &amp; HVAC maintenance, and beauty,
+              barista arts, air-conditioning &amp; HVAC maintenance, electrical wiring, and beauty,
               hair &amp; cosmetics — taught
               with hands-on training at our Beach Road
               campus at The Plaza, a short walk from Nicoll Highway and Bugis
@@ -141,7 +142,7 @@ export default function CoursesPage() {
                       <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-(--surface-2) px-3 py-1">
                           <FiLayers className="h-3.5 w-3.5 text-(--brand)" aria-hidden />
-                          {course.moduleCount} modules
+                          {course.moduleCount} {course.moduleCount === 1 ? "module" : "modules"}
                         </span>
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-(--surface-2) px-3 py-1">
                           <FiClock className="h-3.5 w-3.5 text-(--brand)" aria-hidden />

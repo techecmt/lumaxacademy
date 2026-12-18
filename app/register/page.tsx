@@ -11,7 +11,7 @@ import { breadcrumbJsonLd } from "../data/seo";
 export const metadata: Metadata = {
   title: "Course Registration",
   description:
-    "Register for Lumax Academy certificate courses in Singapore — nursing aide, professional caregiving, barista arts, hospital and healthcare administration, air-conditioning installation, and beauty, hair and cosmetics.",
+    "Register for Lumax Academy certificate courses in Singapore — nursing aide, professional caregiving, barista arts, hospital and healthcare administration, air-conditioning installation, electrical installation and wiring, and beauty, hair and cosmetics.",
   alternates: { canonical: "/register" },
   openGraph: {
     url: "/register",
@@ -140,7 +140,7 @@ export default function RegisterPage() {
                     <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-(--surface-2) px-3 py-1">
                         <FiLayers className="h-3.5 w-3.5 text-(--brand)" aria-hidden />
-                        {course.moduleCount} modules
+                        {course.moduleCount} {course.moduleCount === 1 ? "module" : "modules"}
                       </span>
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-(--surface-2) px-3 py-1">
                         <FiClock className="h-3.5 w-3.5 text-(--brand)" aria-hidden />

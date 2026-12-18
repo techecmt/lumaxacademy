@@ -256,6 +256,41 @@ export const courseSeoBySlug: Record<string, CourseSeo> = {
       "Hairstyling Assistant",
     ],
   },
+  "certificate-in-building-electrical-installation-wiring": {
+    slug: "certificate-in-building-electrical-installation-wiring",
+    metaTitle: "Electrical Wiring Course in Singapore — Building Installation",
+    metaDescription:
+      "15-hour, 5-week Certificate in Building Electrical Installation & Wiring at Lumax Academy, Beach Road Singapore — near Nicoll Highway & Bugis MRT. Hands-on wiring, lighting and power circuits, DB, earthing and testing on isolated training boards. Sunday classes. Enquire now.",
+    keywords: [
+      "electrical wiring course Singapore",
+      "electrical installation course Singapore",
+      "basic electrical course Singapore",
+      "distribution board wiring course Singapore",
+      "SS 638 wiring course Singapore",
+      "electrician assistant course Singapore",
+    ],
+    courseName: "Certificate in Building Electrical Installation & Wiring",
+    courseDescription:
+      "A 15-hour, 5-week part-time programme in Singapore building foundational skills in electrical fundamentals, wiring accessories, lighting and power circuits, distribution boards, circuit protection, earthing, and basic inspection and testing — practised on isolated training boards with an emphasis on electrical safety and SS 638 awareness.",
+    credentialAwarded: "Certificate in Building Electrical Installation & Wiring",
+    priceSGD: 349,
+    timeRequired: "PT15H",
+    courseMode: ["Onsite"],
+    teaches: [
+      "Electrical fundamentals and safety",
+      "Cable routing and termination",
+      "Lighting and socket outlet circuits",
+      "Distribution boards and circuit protection",
+      "Earthing",
+      "Electrical inspection and testing",
+    ],
+    occupations: [
+      "Electrician's Assistant",
+      "Electrical Installation Helper",
+      "Building Maintenance Assistant",
+      "M&E Maintenance Assistant",
+    ],
+  },
 };
 
 export function absoluteUrl(path: string) {

@@ -166,7 +166,7 @@ export default function HomeContent() {
 
                     <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
                       <span className="rounded-full bg-(--surface-2) px-3 py-1">
-                        {course.moduleCount} modules
+                        {course.moduleCount} {course.moduleCount === 1 ? "module" : "modules"}
                       </span>
                       <span className="rounded-full bg-(--surface-2) px-3 py-1">
                         {course.hours}

@@ -53,7 +53,7 @@ const CAPS = [
 ];
 
 const STATS = [
-  { value: "6", label: "certificate courses" },
+  { value: "7", label: "certificate courses" },
   { value: "36h", label: "hands-on training" },
   { value: "1:20", label: "class ratio" },
   { value: "6 days", label: "open, closed Thursday" },
@@ -200,7 +200,7 @@ export default function HeroSection() {
           >
             Practical, job-focused certificate courses in nursing aide,
             caregiving, healthcare administration, barista arts, air-conditioning &amp; HVAC
-            maintenance, and beauty, hair &amp; cosmetics — taught at our Beach Road
+            maintenance, electrical wiring, and beauty, hair &amp; cosmetics — taught at our Beach Road
             campus at The Plaza, minutes from Nicoll Highway and Bugis MRT, with
             flexible e-learning options.
           </p>

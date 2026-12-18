@@ -54,6 +54,10 @@ const courseLinks = [
     label: "Beauty, Hair & Makeup Course",
     href: "/courses/certificate-in-beauty-hair-cosmetics",
   },
+  {
+    label: "Electrical Wiring Course",
+    href: "/courses/certificate-in-building-electrical-installation-wiring",
+  },
   { label: "All Courses in Singapore", href: "/courses" },
 ];
 
